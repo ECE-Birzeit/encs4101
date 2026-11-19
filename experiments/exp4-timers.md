@@ -76,7 +76,7 @@ The block diagram has four parts:
 1. **Trigger and clock unit** picks the timer's clock source and can start, stop or reset the counter. This lab uses only the **internal clock**.
 2. **Time-base unit** holds the counter, the prescaler and the auto-reload register.
 3. **Output compare channels.** Each channel has a **capture/compare register (CCR)**. When the counter matches CCR, the channel drives its pin high, low, toggles it or leaves it, as configured. The hardware does this without the CPU.
-4. **Input capture channels** measure the timing of external signals. They are not used here; [Experiment 6](/experiments/) uses the same channels for the rotary encoder.
+4. **Input capture channels** measure the timing of external signals. They are not used here; [Experiment 6](./exp6-rotary-encoder) uses the same channels for the rotary encoder.
 
 ### Output compare: toggle on match
 

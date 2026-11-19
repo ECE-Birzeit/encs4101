@@ -68,6 +68,9 @@ They are the SWD debug pins on both boards. Assign them to anything else and the
 | | L298 IN1 / IN2 | PB4 / PB5 | PB4 / PB5 (D5 / D4) |
 | | User button | PA0 (on-board) | PC13 (on-board) |
 | | Potentiometer, LCD | PA4, PB6 / PB7 | PA4, PB6 / PB7 |
+| [6. Rotary Encoder](/experiments/exp6-rotary-encoder) | Encoder CLK / DT, TIM3_CH1 / CH2 | PA6 / PA7 (shared with the accelerometer) | PA6 / PA7 (D12 / D11) |
+| | PWM LED, TIM4_CH4 (Task) | PD15 (on-board blue LED) | PB9 (D14) |
+| | LCD | PB6 / PB7 | PB6 / PB7 |
 
 ## F407 Discovery
 
@@ -87,8 +90,8 @@ These pins already connect to something on the Discovery board. Use them for tha
 | USB OTG FS | PA9 VBUS, PA10 ID, PA11 DM, PA12 DP, PC0 power enable, PD5 overcurrent | PA9 also lights the green VBUS LED. |
 | BOOT1 | PB2 | Has a resistor to GND; avoid. |
 
-::: tip PA4 and PA6 are shared, and that is fine
-Experiment 3 reads the potentiometer on PA4 and the LDR on PA6, which are also wired to the audio DAC and the accelerometer. Neither chip drives those lines while it sits idle, so the ADC readings are normal. If a reading on one of them looks wrong, move that sensor to a free ADC pin such as PA1 or PC1 and change the channel to match.
+::: tip PA4, PA6 and PA7 are shared, and that is fine
+Experiment 3 reads the potentiometer on PA4 and the LDR on PA6, and Experiment 6 reads the encoder on PA6 and PA7. These pins are also wired to the audio DAC and the accelerometer. Neither chip drives those lines while it sits idle, so the readings are normal. If a reading on one of them looks wrong, move that sensor to a free ADC pin such as PA1 or PC1 and change the channel to match, or move the encoder to PB4 / PB5, which are also TIM3_CH1 / CH2.
 :::
 
 ### Free for your circuits
@@ -140,5 +143,5 @@ The Arduino-style header is the quickest way to find a pin on the Nucleo. Every 
 | D7 | PA8 | | |
 
 ::: warning D14 / D15 are not I2C here
-On many Arduino shields D14/D15 are SDA/SCL. On this board they are PB9/PB8, and Experiments 4 and 5 put TIM4_CH4 on PB9. Keep the LCD on **PB6 / PB7**, as in [Experiment 4](/experiments/exp4-timers).
+On many Arduino shields D14/D15 are SDA/SCL. On this board they are PB9/PB8, and Experiments 4 to 6 put TIM4_CH4 on PB9. Keep the LCD on **PB6 / PB7**, as in [Experiment 4](/experiments/exp4-timers).
 :::
