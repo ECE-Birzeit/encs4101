@@ -71,6 +71,9 @@ They are the SWD debug pins on both boards. Assign them to anything else and the
 | [6. Rotary Encoder](/experiments/exp6-rotary-encoder) | Encoder CLK / DT, TIM3_CH1 / CH2 | PA6 / PA7 (shared with the accelerometer) | PA6 / PA7 (D12 / D11) |
 | | PWM LED, TIM4_CH4 (Task) | PD15 (on-board blue LED) | PB9 (D14) |
 | | LCD | PB6 / PB7 | PB6 / PB7 |
+| [7. Stepper Motor](/experiments/exp7-stepper-motor) | ULN2003 IN1–IN4 | PB12–PB15 | PB12–PB15 (CN10-16, -30, -28, -26) |
+| | User button, potentiometer (Task) | PA0 (on-board), PA4 | PC13 (on-board), PA4 |
+| | LCD | PB6 / PB7 | PB6 / PB7 |
 
 ## F407 Discovery
 

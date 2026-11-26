@@ -10,7 +10,7 @@ Each guide is a step-by-step replacement for the matching chapter of the [depart
 | 4 | [Timer Configuration and Output Compare](./exp4-timers) | Timer clock tree, prescaler and period, update interrupts, output compare mode, generating a variable frequency |
 | 5 | [DC Motor Control and PWM](./exp5-dc-motor-pwm) | PWM generation, duty cycle and speed, the L298 H-bridge, direction control |
 | 6 | [Rotary Encoder Interface](./exp6-rotary-encoder) | Incremental encoders, quadrature signals, the timer's encoder mode, computing position and speed |
-| 7 | Stepper Motor Control | Full-step and half-step sequences, the ULN2003 driver, position, speed and direction |
+| 7 | [Stepper Motor Control](./exp7-stepper-motor) | Full-step and half-step sequences, the ULN2003 driver, position, speed and direction |
 | 8 | UART Protocol | Framing, baud rate and error, `HAL_UART_Transmit` / `Receive`, interrupt-driven reception, a serial terminal |
 | 9 | Bare Metal Programming | Driving RCC and GPIO registers directly, no HAL, memory-mapped peripherals, what CubeMX generates for you |
 
