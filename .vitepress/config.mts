@@ -20,6 +20,18 @@ export default withPwa(defineConfig({
     'Step-by-step STM32 guides for the ENCS4101 Embedded Systems Laboratory at Birzeit University.',
   srcExclude: ['README.md', 'embedded_systems_lab/**'],
   cleanUrls: true,
+
+  vite: {
+    resolve: {
+      alias: [
+        // "On this page" with foldable sections (theme/components/CollapsibleOutline.vue)
+        {
+          find: /^.*\/VPDocAsideOutline\.vue$/,
+          replacement: fileURLToPath(new URL('./theme/components/CollapsibleOutline.vue', import.meta.url)),
+        },
+      ],
+    },
+  },
   lastUpdated: true,
 
   head: [
