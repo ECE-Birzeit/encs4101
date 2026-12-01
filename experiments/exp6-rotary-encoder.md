@@ -43,9 +43,9 @@ It has two outputs, **A** and **B**. Each channel gives a fixed number of equall
 
 The edges of A and B fall between each other, so one pulse on each channel holds **four edges**. A counter can count only the edges of A (×1 or ×2) or every edge of both channels (**×4**), which gives four times the resolution:
 
-```
-Counts per revolution = 4 × PPR      (counting both edges of A and B)
-```
+$$
+\text{Counts per revolution} = 4 \times \text{PPR} \qquad \text{(counting both edges of A and B)}
+$$
 
 ### STM32 encoder mode
 
@@ -77,15 +77,15 @@ In encoder mode, CubeMX's **Polarity: Rising Edge** does not mean "count on risi
 
 With the position in counts since start-up, the angle is:
 
-```
-Angle (°) = position × 360 / counts per revolution
-```
+$$
+\text{Angle}\ (^\circ) = \frac{\text{position} \times 360}{\text{counts per revolution}}
+$$
 
 The speed is the change in angle over the change in time. A second timer, TIM2, interrupts every **Δt = 100 ms**. At each interrupt the program reads how many counts **Δcount** TIM3 moved since the last one:
 
-```
-Speed (RPM) = (Δcount / counts per revolution) × (60 / Δt)
-```
+$$
+\text{Speed (RPM)} = \frac{\Delta \text{count}}{\text{counts per revolution}} \times \frac{60}{\Delta t}
+$$
 
 With 60 counts per revolution and Δt = 0.1 s, one count in 100 ms is 10 RPM. That is the smallest speed you can see, and the step between two readings.
 
@@ -285,7 +285,7 @@ That depends on the module and on which pin goes to TI1. If turning the knob clo
 
 Drive an LED from TIM4's **PWM** so its brightness follows the knob: the **duty cycle** is proportional to the angle within one turn, 0 % at 0° rising to 100 % just before 360°.
 
-For example, at 480° the angle within the turn is 480 mod 360 = 120°, so the duty cycle is 120 / 360 × 100 = **33.3 %**.
+For example, at 480° the angle within the turn is $480 \bmod 360 = 120^\circ$, so the duty cycle is $120 / 360 \times 100 = \mathbf{33.3\,\%}$.
 
 On the Discovery the LED is the on-board blue LED on **PD15**. On the Nucleo, connect an LED with its resistor from **PB9** (D14) to GND.
 

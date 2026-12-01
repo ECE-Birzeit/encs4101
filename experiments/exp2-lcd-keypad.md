@@ -250,7 +250,7 @@ Right-click the project → **Refresh** (<kbd>F5</kbd>), then **Project → Clea
 Three things to notice:
 
 1. **`HAL_IncTick()` stays first.** The handler you are overriding is HAL's own, and that call is what makes `HAL_GetTick()` and `HAL_Delay()` work. Remove it and the whole HAL timebase stops — including the debouncing below it.
-2. **One row per interrupt, not all four.** `row` is `static`, so it remembers its place between calls. A full scan of the keypad therefore takes 4 × 5 = 20 ms, fast enough that no human notices.
+2. **One row per interrupt, not all four.** `row` is `static`, so it remembers its place between calls. A full scan of the keypad therefore takes $4 \times 5 = 20$ ms, fast enough that no human notices.
 3. **Same debouncing as [Experiment 1](./exp1-gpio#step-3-handle-the-interrupt).** Compare `HAL_GetTick()` against the last accepted press and ignore anything within `debounceTime`. There is one difference from Experiment 1: `previousTick` is updated on **every** scan that sees a key down, not only on an accepted press. The scanner keeps seeing a held key as down, so this refresh stops it from counting again. A key is accepted only after `debounceTime` with no key down.
 
 ::: warning Only one SysTick_Handler

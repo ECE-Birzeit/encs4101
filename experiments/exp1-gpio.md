@@ -52,7 +52,7 @@ Each pin can be individually configured as:
 When a pin is an input, you pick one of three options:
 
 - **Input with internal pull-up** — the pin idles high; a switch to ground pulls it low.
-- **Input with internal pull-down** — the pin idles low; a switch to V<sub>DD</sub> pulls it high.
+- **Input with internal pull-down** — the pin idles low; a switch to $V_\text{DD}$ pulls it high.
 - **Floating input** — the level follows the external signal. With nothing connected, the Schmitt trigger toggles randomly on ambient noise.
 
 ::: warning Never leave a button input floating

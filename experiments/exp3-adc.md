@@ -48,17 +48,17 @@ The ADC output is a binary number, and its number of bits **n** is the **resolut
 
 The digital output for an input voltage is:
 
-```
-ADC output = round( Vin / Vref × (2ⁿ − 1) )
-```
+$$
+\text{ADC output} = \operatorname{round}\left( \frac{V_\text{in}}{V_\text{ref}} \times (2^n - 1) \right)
+$$
 
-where **Vin** is the input voltage, **Vref** the ADC reference voltage and **n** the resolution in bits.
+where $V_\text{in}$ is the input voltage, $V_\text{ref}$ the ADC reference voltage and $n$ the resolution in bits.
 
-**Example:** a 12-bit ADC with Vref = 3.3 V and Vin = 1 V:
+**Example:** a 12-bit ADC with $V_\text{ref} = 3.3$ V and $V_\text{in} = 1$ V:
 
-```
-ADC output = round( 1 / 3.3 × 4095 ) = round(1240.9) = 1241
-```
+$$
+\text{ADC output} = \operatorname{round}\left( \frac{1}{3.3} \times 4095 \right) = \operatorname{round}(1240.9) = 1241
+$$
 
 Going the other way — from a reading back to volts — is what your program does: `Vin = reading × Vref / 4095`.
 
@@ -75,17 +75,17 @@ The STM32F4 ADC is a **successive approximation** converter. It has up to 19 mul
 
 The total time from the start of sampling to a ready result is:
 
-```
-Total conversion time = sampling time + data conversion time
-```
+$$
+\text{Total conversion time} = \text{sampling time} + \text{data conversion time}
+$$
 
 The data conversion is the successive-approximation step, and it takes as many ADC clock cycles as the resolution: **12 cycles** for 12 bits.
 
 **Example:** with a 21 MHz ADC clock and the shortest sampling time (3 cycles), a 12-bit conversion takes
 
-```
-Total conversion time = (3 + 12) cycles / 21 MHz ≈ 0.71 µs
-```
+$$
+\text{Total conversion time} = \frac{(3 + 12)\ \text{cycles}}{21\ \text{MHz}} \approx 0.71\ \mu\text{s}
+$$
 
 ::: info Why CubeMX says "12 bits (15 ADC Clock cycles)"
 CubeMX quotes the conversion time *including* the minimum 3-cycle sampling time. The formula above is the same thing: 3 + 12 = 15.
@@ -134,9 +134,9 @@ The microcontroller cannot measure resistance directly, so the LDR goes in a **v
 
 With the LDR on top and 10 kΩ to ground, more light means a lower LDR resistance and therefore a **higher** voltage at the ADC pin:
 
-```
-V(ADC) = 3.3 V × 10 kΩ / (R(LDR) + 10 kΩ)
-```
+$$
+V_\text{ADC} = 3.3\ \text{V} \times \frac{10\ \text{k}\Omega}{R_\text{LDR} + 10\ \text{k}\Omega}
+$$
 
 ## Materials and Equipment
 
@@ -246,9 +246,9 @@ There are two fixes:
 - **Hardware:** feed VREF+ from a precise external reference.
 - **Software:** measure a voltage you already know. VREFINT is a fixed internal reference, and ST stores its reading at VDDA = 3.3 V in `VREFINT_CAL`. If VDDA drops, the same VREFINT now reads *higher*, so
 
-```
-VDDA = 3.3 V × VREFINT_CAL / VREFINT reading
-```
+$$
+V_\text{DDA} = 3.3\ \text{V} \times \frac{\texttt{VREFINT\_CAL}}{\text{VREFINT reading}}
+$$
 
 That is exactly what `ADC_Get_Vdda()` computes (the calculation comes from the reference manual), and the program uses it in place of a fixed 3.3 V.
 

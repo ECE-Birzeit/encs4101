@@ -91,10 +91,12 @@ Rows 2, 4, 6 and 8 of the half-step table are exactly the full-step table. So th
 
 The **28BYJ-48** is a small 5 V **unipolar** stepper. The motor itself has **32 full steps** per turn (11.25° each), and it drives the output shaft through a gearbox of about **63.68 : 1**. At the output shaft:
 
-```
-Full steps per turn = 32 × 63.68 ≈ 2038
-Half-steps per turn = 64 × 63.68 ≈ 4076
-```
+$$
+\begin{aligned}
+\text{Full steps per turn} &= 32 \times 63.68 \approx 2038 \\
+\text{Half-steps per turn} &= 64 \times 63.68 \approx 4076
+\end{aligned}
+$$
 
 That is about 0.18° per full step at the shaft: slow, but strong and precise. The two centre taps are joined inside and come out as the fifth, **red** wire, which goes to +5 V.
 
@@ -116,16 +118,18 @@ The ULN2003 is designed for 5 V logic, but 3.3 V from an STM32 pin still drives 
 
 Each step is one **update** of TIM4. As in [Experiment 4](./exp4-timers#how-a-timer-works), the update rate is set by PSC and ARR:
 
-```
-Step rate (steps/s) = timer clock / ( (PSC + 1) × (ARR + 1) )
-```
+$$
+\text{Step rate (steps/s)} = \frac{\text{timer clock}}{(\text{PSC} + 1) \times (\text{ARR} + 1)}
+$$
 
 This lab sets PSC so that TIM4 counts at **1 MHz** on both boards. Then ARR + 1 is the time between steps in microseconds:
 
-```
-ARR = 1 000 000 / step rate − 1
-Speed (RPM) = step rate × 60 / steps per turn
-```
+$$
+\begin{aligned}
+\text{ARR} &= \frac{1\,000\,000}{\text{step rate}} - 1 \\
+\text{Speed (RPM)} &= \frac{\text{step rate} \times 60}{\text{steps per turn}}
+\end{aligned}
+$$
 
 At 500 steps per second, ARR = 1999. TIM4 is 16 bits, so ARR can be at most 65535: at 1 MHz that is about 15 steps per second, the slowest this setup can go.
 
@@ -235,7 +239,7 @@ Add the stepper functions and the timer callback in `USER CODE BEGIN 4`:
 - **Coils off.** After the last step all four inputs go low, so the motor does not draw current while it stands still. The gearbox holds the shaft well enough for this lab.
 
 ::: details Check your numbers
-`Stepper_MoveByDegree(360, FULL_STEP, 500)`: 360 × 4076 / 360 = 4076 half-steps, ÷ 2 = **2038** full steps. ARR = 1 000 000 / 500 − 1 = **1999**, so one turn takes 2038 / 500 ≈ **4.1 s**. The same turn in half steps is 4076 steps: **8.2 s**.
+`Stepper_MoveByDegree(360, FULL_STEP, 500)`: $360 \times 4076 / 360 = 4076$ half-steps, $\div\, 2 = \mathbf{2038}$ full steps. $\text{ARR} = 1\,000\,000 / 500 - 1 = \mathbf{1999}$, so one turn takes $2038 / 500 \approx \mathbf{4.1}$ s. The same turn in half steps is 4076 steps: **8.2 s**.
 :::
 
 ## Step 6: Put it together

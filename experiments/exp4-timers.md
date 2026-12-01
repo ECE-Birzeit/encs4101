@@ -47,9 +47,9 @@ Timers generate precise timing events, schedule tasks and measure time intervals
 
 The prescaler and the counter both divide by "register + 1", so the time between two rollovers is:
 
-```
-Timer period = (PSC + 1) × (ARR + 1) / timer clock
-```
+$$
+\text{Timer period} = \frac{(\text{PSC} + 1) \times (\text{ARR} + 1)}{\text{timer clock}}
+$$
 
 **Example:** a 100 MHz timer clock with PSC = 10000 − 1 counts at 10 kHz. With ARR = 5000 − 1 it rolls over every 5000 / 10 kHz = **0.5 s**.
 
@@ -82,9 +82,9 @@ The block diagram has four parts:
 
 In **toggle on match** mode the channel flips its pin each time the counter equals CCR. With CCR = 0 that happens once per rollover, so the pin is a square wave with **two** timer periods per cycle:
 
-```
-LED frequency = 1 / (2 × timer period) = timer clock / ( 2 × (PSC + 1) × (ARR + 1) )
-```
+$$
+\text{LED frequency} = \frac{1}{2 \times \text{timer period}} = \frac{\text{timer clock}}{2 \times (\text{PSC} + 1) \times (\text{ARR} + 1)}
+$$
 
 To change the frequency while the timer runs, the program changes **ARR**. Changing PSC works too, but PSC sets the resolution; this lab fixes it so the counter runs at 10 kHz and leaves ARR to do the tuning.
 

@@ -37,21 +37,21 @@ You reuse the potentiometer and `ADC_Get_Value` from [Experiment 3](./exp3-adc),
 
 **Pulse width modulation (PWM)** is a digital signal that switches between high and low at a **constant frequency**, while the time it spends high in each period, the **pulse width**, changes.
 
-```
-PWM frequency = 1 / T
-```
+$$
+\text{PWM frequency} = \frac{1}{T}
+$$
 
-The ratio of the pulse width (T<sub>ON</sub>) to the whole period (T) is the **duty cycle**, usually given in percent:
+The ratio of the pulse width ($T_\text{ON}$) to the whole period ($T$) is the **duty cycle**, usually given in percent:
 
-```
-Duty cycle = T_ON / T × 100 %
-```
+$$
+\text{Duty cycle} = \frac{T_\text{ON}}{T} \times 100\,\%
+$$
 
 A load that is slow compared with the PWM period, such as a motor, a heater or your eye looking at an LED, only feels the **average** of the signal. So the duty cycle controls the average power delivered:
 
-```
-V_avg = duty cycle × V_supply
-```
+$$
+V_\text{avg} = \text{duty cycle} \times V_\text{supply}
+$$
 
 A 12 V supply switched at 25 % duty looks to a motor like 3 V. Because the switch is either fully on or fully off, very little power is lost in it, which is why PWM is used for motor speed control, LED dimming and power supplies.
 
@@ -67,10 +67,12 @@ In **PWM mode 1**, counting up, the channel output is **high while CNT < CCR** a
 
 So ARR (with PSC) sets the **frequency**, and CCR sets the **duty cycle**:
 
-```
-PWM frequency = timer clock / ( (PSC + 1) × (ARR + 1) )
-Duty cycle    = CCR / (ARR + 1) × 100 %
-```
+$$
+\begin{aligned}
+\text{PWM frequency} &= \frac{\text{timer clock}}{(\text{PSC} + 1) \times (\text{ARR} + 1)} \\
+\text{Duty cycle} &= \frac{\text{CCR}}{\text{ARR} + 1} \times 100\,\%
+\end{aligned}
+$$
 
 CCR = 0 keeps the pin low (0 %), and any CCR above ARR keeps it high (100 %). Changing CCR while the timer runs changes the duty cycle from the next period on, without touching the frequency.
 
@@ -215,7 +217,7 @@ Add the direction type, constants, variables and prototypes to `main.c`:
 - **`ADC_Get_Value`** is the single-conversion read from [Experiment 3](./exp3-adc#step-5-write-the-adc-functions).
 
 ::: details Check your numbers
-On the Discovery, ARR + 1 = 4200. A reading of 2048 (pot in the middle) gives CCR = 2048 / 4095 × 4200 ≈ **2100**: 50 % duty. At `ADC_START` = 900, CCR ≈ **923**: 22 %.
+On the Discovery, $\text{ARR} + 1 = 4200$. A reading of 2048 (pot in the middle) gives $\text{CCR} = 2048 / 4095 \times 4200 \approx \mathbf{2100}$: 50 % duty. At `ADC_START` = 900, $\text{CCR} \approx \mathbf{923}$: 22 %.
 :::
 
 ## Step 6: Put it together
