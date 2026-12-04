@@ -74,6 +74,8 @@ They are the SWD debug pins on both boards. Assign them to anything else and the
 | [7. Stepper Motor](/experiments/exp7-stepper-motor) | ULN2003 IN1–IN4 | PB12–PB15 | PB12–PB15 (CN10-16, -30, -28, -26) |
 | | User button, potentiometer (Task) | PA0 (on-board), PA4 | PC13 (on-board), PA4 |
 | | LCD | PB6 / PB7 | PB6 / PB7 |
+| [8. UART](/experiments/exp8-uart) | USART6 TX / RX, to the other board | PC6 / PC7 (P2-47 / P2-48) | PC6 / PC7 (CN10-4 / CN10-19, D9) |
+| | User button, LCD (board B) | PA0 (on-board), PB6 / PB7 | PC13 (on-board), PB6 / PB7 |
 
 ## F407 Discovery
 

@@ -11,7 +11,7 @@ Each guide is a step-by-step replacement for the matching chapter of the [depart
 | 5 | [DC Motor Control and PWM](./exp5-dc-motor-pwm) | PWM generation, duty cycle and speed, the L298 H-bridge, direction control |
 | 6 | [Rotary Encoder Interface](./exp6-rotary-encoder) | Incremental encoders, quadrature signals, the timer's encoder mode, computing position and speed |
 | 7 | [Stepper Motor Control](./exp7-stepper-motor) | Full-step and half-step sequences, the ULN2003 driver, position, speed and direction |
-| 8 | UART Protocol | Framing, baud rate and error, `HAL_UART_Transmit` / `Receive`, interrupt-driven reception, a serial terminal |
+| 8 | [UART Protocol](./exp8-uart) | UART frames, baud rate and parity, two boards over USART6, `HAL_UART_Transmit`, interrupt-driven reception with `HAL_UART_Receive_IT`, recovering from receive errors |
 | 9 | Bare Metal Programming | Driving RCC and GPIO registers directly, no HAL, memory-mapped peripherals, what CubeMX generates for you |
 
 ::: info
