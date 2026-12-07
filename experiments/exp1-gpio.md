@@ -1,5 +1,6 @@
 ---
 title: "GPIO, Switch Debouncing and Interrupts"
+topics: "GPIO input/output modes, push-pull vs open-drain, EXTI, NVIC, software debouncing with HAL_GetTick()"
 short: "GPIO, Debouncing and Interrupts"
 manual: "/ENCS4101-Manual.pdf#nameddest=section.1"
 ---

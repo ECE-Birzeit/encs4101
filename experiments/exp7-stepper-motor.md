@@ -1,5 +1,6 @@
 ---
 title: "Stepper Motor Control"
+topics: "Full-step and half-step sequences, the ULN2003 driver, position, speed and direction"
 short: "Stepper Motor"
 manual: "/ENCS4101-Manual.pdf#nameddest=section.7"
 ---

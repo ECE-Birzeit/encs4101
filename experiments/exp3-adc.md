@@ -1,5 +1,6 @@
 ---
 title: "ADC and Analog Sensor Interfacing"
+topics: "ADC principles, resolution and sampling time, potentiometer and LDR, VDDA from VREFINT, showing readings on the LCD"
 short: "ADC and Analog Sensors"
 manual: "/ENCS4101-Manual.pdf#nameddest=section.3"
 ---

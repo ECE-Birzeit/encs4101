@@ -1,5 +1,6 @@
 ---
 title: "LCD, I²C and Keypad"
+topics: "HD44780 character LCD, PCF8574 I²C expander, 4×4 matrix keypad scanning from SysTick_Handler"
 manual: "/ENCS4101-Manual.pdf#nameddest=section.2"
 ---
 # LCD, I²C and Keypad

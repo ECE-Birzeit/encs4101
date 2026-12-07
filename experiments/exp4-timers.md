@@ -1,5 +1,6 @@
 ---
 title: "Timer Configuration and Output Compare"
+topics: "Timer clock tree, prescaler and period, update interrupts, output compare mode, generating a variable frequency"
 short: "Timers and Output Compare"
 manual: "/ENCS4101-Manual.pdf#nameddest=section.4"
 ---

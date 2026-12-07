@@ -1,5 +1,6 @@
 ---
 title: "DC Motor Control and PWM"
+topics: "PWM generation, duty cycle and speed, the L298 H-bridge, direction control"
 short: "DC Motor and PWM"
 manual: "/ENCS4101-Manual.pdf#nameddest=section.5"
 ---

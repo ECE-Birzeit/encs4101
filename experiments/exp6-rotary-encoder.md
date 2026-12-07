@@ -1,5 +1,6 @@
 ---
 title: "Rotary Encoder Interface"
+topics: "Incremental encoders, quadrature signals, the timer's encoder mode, computing position and speed"
 short: "Rotary Encoder"
 manual: "/ENCS4101-Manual.pdf#nameddest=section.6"
 ---

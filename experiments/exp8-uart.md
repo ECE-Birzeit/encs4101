@@ -1,5 +1,6 @@
 ---
 title: "UART Protocol"
+topics: "UART frames, baud rate and parity, two boards over USART6, HAL_UART_Transmit, interrupt-driven reception with HAL_UART_Receive_IT, recovering from receive errors"
 short: "UART"
 manual: "/ENCS4101-Manual.pdf#nameddest=section.8"
 ---
