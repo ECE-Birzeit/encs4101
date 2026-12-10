@@ -76,6 +76,8 @@ They are the SWD debug pins on both boards. Assign them to anything else and the
 | | LCD | PB6 / PB7 | PB6 / PB7 |
 | [8. UART](/experiments/exp8-uart) | USART6 TX / RX, to the other board | PC6 / PC7 (P2-47 / P2-48) | PC6 / PC7 (CN10-4 / CN10-19, D9) |
 | | User button, LCD (board B) | PA0 (on-board), PB6 / PB7 | PC13 (on-board), PB6 / PB7 |
+| [9. Bare Metal](/experiments/exp9-bare-metal) | 7-segment a–g | PB0–PB6 | PB0–PB6 |
+| | On-board LED, user button (Task) | PD12, PA0 | PA5, PC13 |
 
 ## F407 Discovery
 

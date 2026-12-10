@@ -73,7 +73,7 @@ Every experiment starts with a new project created **exactly** this way. Each ex
    | Targeted Project Type | **STM32Cube** |
 
    ::: danger Targeted Project Type must be STM32Cube
-   **Empty** gives you a bare project with no HAL and no `.ioc` configuration file. Every experiment except [Experiment 9](/experiments/) needs **STM32Cube**.
+   **Empty** gives you a bare project with no HAL and no `.ioc` configuration file. Every experiment except [Experiment 9](/experiments/exp9-bare-metal) needs **STM32Cube**.
    :::
 
 4. Click **Finish**. Answer **Yes** to "Open Associated Perspective?". The `.ioc` **Device Configuration Tool** opens — this is where all pin and peripheral configuration happens.
