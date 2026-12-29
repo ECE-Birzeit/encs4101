@@ -12,6 +12,14 @@ const og = linkPreviews({ code: 'ENCS4101', name: 'Embedded Systems Laboratory',
 // BASE_PATH is set by the GitHub Pages workflow ("/repo-name/" or "/" with a custom domain).
 const base = process.env.BASE_PATH || '/'
 
+// The course project, between the experiments and Downloads (lab.mts is shared by every lab site,
+// and only this one has a project)
+function withProject(items: ReturnType<typeof sidebar>) {
+  const at = items.findIndex((i) => i.text === 'Downloads')
+  items.splice(at === -1 ? items.length : at, 0, { text: 'Project: Line Follower', link: '/projects/line-follower' })
+  return items
+}
+
 export default withPwa(defineConfig({
   base,
   lang: 'en-US',
@@ -89,7 +97,7 @@ export default withPwa(defineConfig({
     ],
 
     // Built from the pages (see lab.mts): adding an experiment or a setup page is the only step
-    sidebar: sidebar(srcDir, {
+    sidebar: withProject(sidebar(srcDir, {
       downloads: [
             { text: 'STM32CubeIDE', link: 'https://www.st.com/en/development-tools/stm32cubeide.html' },
             { text: 'STM32CubeMX', link: 'https://www.st.com/en/development-tools/stm32cubemx.html' },
@@ -111,7 +119,7 @@ export default withPwa(defineConfig({
             { text: 'PCF8574 Datasheet', link: 'https://www.ti.com/lit/ds/symlink/pcf8574.pdf' },
             { text: 'AN4073 — STM32F4 ADC Accuracy', link: 'https://www.st.com/resource/en/application_note/an4073-how-to-improve-adc-accuracy-when-using-stm32f2xx-and-stm32f4xx-microcontrollers-stmicroelectronics.pdf' },
       ],
-    }),
+    })),
 
     outline: { level: [2, 3] },
 
