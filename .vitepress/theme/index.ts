@@ -2,17 +2,11 @@
 import { h } from 'vue'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import './custom.css'
-
-import RegisterSW from './components/RegisterSW.vue'
-import JumpToProcedure from './components/JumpToProcedure.vue'
-import ContinueReading from './components/ContinueReading.vue'
-import ExperimentIndex from './components/ExperimentIndex.vue'
-import PinoutPanel from './components/PinoutPanel.vue'
-
-import SiteFooter from './components/SiteFooter.vue'
-import HomeSections from './components/HomeSections.vue'
-import { data as counts } from './counts.data'
+import {
+  ContinueReading, ExperimentIndex, HomeSections, JumpToProcedure, PinoutPanel, RegisterSW, SiteFooter, counts,
+} from '@ece-birzeit/lab-core/theme'
+import '@ece-birzeit/lab-core/theme/course-icon.css'
+import './custom.css' // after lab-core, so this site's styles win
 
 // The home page's section strip (counts from the pages) and the footer (home page only)
 const sections = [
@@ -49,7 +43,7 @@ export default {
     return h(DefaultTheme.Layout, null, {
       'home-hero-actions-after': () => h(ContinueReading, { lab: 'encs4101', mode: 'card' }),
       'home-features-after': () => h(HomeSections, { items: sections }),
-      'doc-before': () => h(JumpToProcedure),
+      'doc-before': () => h(JumpToProcedure, { pinout: true }),
       'layout-bottom': () => [
         h(RegisterSW),
         h(ContinueReading, { lab: 'encs4101', mode: 'track' }),
