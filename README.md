@@ -27,8 +27,9 @@ npm run preview    # serve the built site
 | Path | Contents |
 |:--|:--|
 | `index.md` | Home page |
-| `setup/index.md` | One-time STM32CubeIDE setup, shared by every experiment |
+| `setup/` | One-time STM32CubeIDE setup, shared by every experiment, and the board pinout |
 | `experiments/` | One page per experiment, plus the index table |
+| `projects/` | The course project |
 | `snippets/exp<N>/` | C source included into pages with `<<< @/snippets/...` |
 | `public/images/exp<N>/` | Figures, exported from the LaTeX manual's `media/` |
 | `public/ENCS4101-Manual.pdf` | Built copy of the department manual |
@@ -42,7 +43,7 @@ Found a mistake? Click **Edit this page on GitHub** at the bottom of any page, o
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push to `main`, so merged changes are live within a couple of minutes at [encs4101.birzeit.me](https://encs4101.birzeit.me).
+Every pull request is built and tested. Merging into `main` publishes the site at [encs4101.birzeit.me](https://encs4101.birzeit.me) within a few minutes, then checks it live; if it is broken, the previous version goes back up by itself. To go back by hand, use **Actions > Roll back**. The [pipeline guide](https://github.com/ECE-Birzeit/.github/blob/main/PIPELINE.md) covers the checks and what to do when one fails.
 
 ## License
 
