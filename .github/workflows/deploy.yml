@@ -1,3 +1,5 @@
+# main is the live site: build it, test it, publish it, check it live. If the live site is broken,
+# the previous version goes back up by itself and an issue is opened.
 name: Deploy to GitHub Pages
 
 on:
@@ -7,44 +9,24 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0 # needed for lastUpdated
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - id: pages
-        uses: actions/configure-pages@v6
-      - run: npm ci
-      - name: Build
-        # base_path is "/<repo>" for a project site and empty with a custom domain.
-        run: npm run build
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-      - name: Smoke test PWA service worker
-        run: npm run smoke-test:pwa
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: .vitepress/dist
+  check:
+    uses: ECE-Birzeit/.github/.github/workflows/lab-check.yml@v1
+    with:
+      keep: true
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    uses: ECE-Birzeit/.github/.github/workflows/publish.yml@v1
+    with:
+      url: https://encs4101.birzeit.me
